@@ -94,9 +94,10 @@ This project demonstrates:
 * Deterministic system design
 * Psychological modeling through structure
 
----
 
 ## 📌 Note
 
-This is **not an AI chatbot**.
+* This is **not an AI chatbot**.
 The intelligence lies in the **tree design**, not runtime inference.
+* This submission includes Part A only (tree design, diagram, and write-up).
+Part B (runnable agent and transcripts) was optional and not included.
