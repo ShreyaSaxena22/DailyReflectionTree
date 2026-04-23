@@ -1,0 +1,879 @@
+{
+  "meta": {
+    "title": "End-of-day reflection tree v2",
+    "version": "2.0",
+    "axes": ["locus_of_control", "orientation", "radius"],
+    "total_nodes": 47,
+    "signal_keys": ["Q1","Q2","Q3","Q4","Q5","Q6","Q7","Q8","Qfeel","Qself","D1","D2","D3"]
+  },
+  "nodes": [
+    {
+      "id": "N00",
+      "type": "start",
+      "axis": "",
+      "text": "End of day. Before you close the laptop — a few minutes to look back at today. Not to grade yourself. Just to understand it a little better.",
+      "options": ["I'm ready", "Sure, why not", "I'd rather not, but okay"],
+      "next": {
+        "I'm ready": "N01",
+        "Sure, why not": "N01",
+        "I'd rather not, but okay": "N01"
+      },
+      "signal": null
+    },
+    {
+      "id": "N01",
+      "type": "question",
+      "axis": "locus",
+      "text": "Think about the main thing that shaped your day — the thing you keep coming back to. Where does it feel like that thing came from?",
+      "options": [
+        "Something I set in motion earlier",
+        "Someone else's decision or action",
+        "It just unfolded — I'm not sure I caused it",
+        "Honestly, I can't pin it down yet"
+      ],
+      "next": {
+        "Something I set in motion earlier": "N02a",
+        "Someone else's decision or action": "N02b",
+        "It just unfolded — I'm not sure I caused it": "N02c",
+        "Honestly, I can't pin it down yet": "N02c"
+      },
+      "signal": "Q1"
+    },
+    {
+      "id": "N02a",
+      "type": "question",
+      "axis": "locus",
+      "text": "You set something in motion. When you look at how it played out — how much of the outcome actually traces back to you?",
+      "options": [
+        "Mostly — my choices made the shape of it",
+        "Partially — I contributed, but others held the rest",
+        "Barely — I started it and then lost the thread"
+      ],
+      "next": {
+        "Mostly — my choices made the shape of it": "N03a_own",
+        "Partially — I contributed, but others held the rest": "N03a_partial",
+        "Barely — I started it and then lost the thread": "N03a_lost"
+      },
+      "signal": "Q2"
+    },
+    {
+      "id": "N02b",
+      "type": "question",
+      "axis": "locus",
+      "text": "Someone else's decision shaped your day. When you think about how you responded to it — what actually happened?",
+      "options": [
+        "I found a way to work with it quickly",
+        "I pushed back or tried to change the situation",
+        "I absorbed it and kept moving",
+        "I'm still sitting with the frustration"
+      ],
+      "next": {
+        "I found a way to work with it quickly": "N03b_adapt",
+        "I pushed back or tried to change the situation": "N03b_push",
+        "I absorbed it and kept moving": "N03b_absorb",
+        "I'm still sitting with the frustration": "N03b_stuck"
+      },
+      "signal": "Q2"
+    },
+    {
+      "id": "N02c",
+      "type": "question",
+      "axis": "locus",
+      "text": "If you had to name one thing you did today that actually mattered — even a small thing — what kind of thing was it?",
+      "options": [
+        "A decision, even if I didn't think of it as one",
+        "A conversation I chose to have",
+        "Something I deliberately didn't do",
+        "I can't honestly think of one right now"
+      ],
+      "next": {
+        "A decision, even if I didn't think of it as one": "N03c_choice",
+        "A conversation I chose to have": "N03c_convo",
+        "Something I deliberately didn't do": "N03c_choice",
+        "I can't honestly think of one right now": "N03c_flat"
+      },
+      "signal": "Q2"
+    },
+    {
+      "id": "N03a_own",
+      "type": "reflection",
+      "axis": "locus",
+      "text": "Tracing a line from your choices to the outcome — that kind of ownership is clarifying, even when what you find is uncomfortable. Most people stop before they get there.",
+      "options": [
+        "That lands",
+        "It's both clarifying and a bit unnerving",
+        "I'm not sure 'ownership' is the right word for it"
+      ],
+      "next": {
+        "That lands": "N04",
+        "It's both clarifying and a bit unnerving": "N04",
+        "I'm not sure 'ownership' is the right word for it": "N04"
+      },
+      "signal": null
+    },
+    {
+      "id": "N03a_partial",
+      "type": "reflection",
+      "axis": "locus",
+      "text": "Partial agency is actually the most honest read of most workdays. You're one node in a larger system. The interesting question isn't whether you controlled everything — it's what you did with the parts you could actually touch.",
+      "options": [
+        "That reframe helps",
+        "I think I could've done more with my part",
+        "I'm not sure I had much real control today"
+      ],
+      "next": {
+        "That reframe helps": "N04",
+        "I think I could've done more with my part": "N04",
+        "I'm not sure I had much real control today": "N04"
+      },
+      "signal": null
+    },
+    {
+      "id": "N03a_lost",
+      "type": "reflection",
+      "axis": "locus",
+      "text": "Starting something and losing the thread mid-day is its own kind of data. It usually means either the conditions shifted or your attention did. Worth knowing which — not to assign blame, but because the answer changes what you'd do differently.",
+      "options": [
+        "It was the conditions",
+        "It was my attention",
+        "Probably both, honestly"
+      ],
+      "next": {
+        "It was the conditions": "N04",
+        "It was my attention": "N04",
+        "Probably both, honestly": "N04"
+      },
+      "signal": null
+    },
+    {
+      "id": "N03b_adapt",
+      "type": "reflection",
+      "axis": "locus",
+      "text": "Adapting quickly to someone else's move requires reading what's actually needed rather than what you had planned. That's not passivity — that's responsiveness. The distinction matters.",
+      "options": [
+        "Yes — it felt more like a pivot than a surrender",
+        "I'm not sure it was as smooth as it sounds",
+        "Sometimes I wonder if I adapt too quickly"
+      ],
+      "next": {
+        "Yes — it felt more like a pivot than a surrender": "N04",
+        "I'm not sure it was as smooth as it sounds": "N04",
+        "Sometimes I wonder if I adapt too quickly": "N04"
+      },
+      "signal": null
+    },
+    {
+      "id": "N03b_push",
+      "type": "reflection",
+      "axis": "locus",
+      "text": "Pushing back takes a read of the situation and a willingness to absorb friction. The question worth sitting with: did it change anything, or was it more about needing to be heard?",
+      "options": [
+        "It changed something, I think",
+        "It was more about being heard",
+        "Honestly, I'm not sure it did either"
+      ],
+      "next": {
+        "It changed something, I think": "N04",
+        "It was more about being heard": "N04",
+        "Honestly, I'm not sure it did either": "N04"
+      },
+      "signal": null
+    },
+    {
+      "id": "N03b_absorb",
+      "type": "reflection",
+      "axis": "locus",
+      "text": "Absorbing and keeping moving is sometimes exactly right. But sometimes it's also avoidance dressed as professionalism. Only you know which one today was.",
+      "options": [
+        "It was the right call",
+        "It might have been avoidance",
+        "A bit of both"
+      ],
+      "next": {
+        "It was the right call": "N04",
+        "It might have been avoidance": "N04",
+        "A bit of both": "N04"
+      },
+      "signal": null
+    },
+    {
+      "id": "N03b_stuck",
+      "type": "reflection",
+      "axis": "locus",
+      "text": "Still sitting with the frustration usually means something went unresolved — either outwardly or inside you. That's not a failure; it's data. Something in the day still wants your attention.",
+      "options": [
+        "I know what it is",
+        "I have a sense but it's vague",
+        "I'd rather just let it go tonight"
+      ],
+      "next": {
+        "I know what it is": "N04",
+        "I have a sense but it's vague": "N04",
+        "I'd rather just let it go tonight": "N04"
+      },
+      "signal": null
+    },
+    {
+      "id": "N03c_choice",
+      "type": "reflection",
+      "axis": "locus",
+      "text": "Naming a decision — even a small one — is more than it sounds. Most people end the day unable to identify a single choice they actually made. You can. That's worth something.",
+      "options": [
+        "More than I expected it to be",
+        "It was a minor thing, honestly",
+        "I'm not sure it made much difference"
+      ],
+      "next": {
+        "More than I expected it to be": "N04",
+        "It was a minor thing, honestly": "N04",
+        "I'm not sure it made much difference": "N04"
+      },
+      "signal": null
+    },
+    {
+      "id": "N03c_convo",
+      "type": "reflection",
+      "axis": "locus",
+      "text": "A conversation you chose to have — that's an active thing. You didn't just respond to a situation; you opened one. That's agency, even if it didn't feel like a big decision at the time.",
+      "options": [
+        "It did feel intentional",
+        "It was more instinctive than deliberate",
+        "I'm not sure it went the way I hoped"
+      ],
+      "next": {
+        "It did feel intentional": "N04",
+        "It was more instinctive than deliberate": "N04",
+        "I'm not sure it went the way I hoped": "N04"
+      },
+      "signal": null
+    },
+    {
+      "id": "N03c_flat",
+      "type": "reflection",
+      "axis": "locus",
+      "text": "Not being able to name a moment of agency isn't failure — but it's worth noting. Some days you're genuinely just in the current. The question for tomorrow is whether that's a pattern or a weather event.",
+      "options": [
+        "I think it's circumstantial",
+        "It might be a pattern",
+        "I don't want to read too much into one day"
+      ],
+      "next": {
+        "I think it's circumstantial": "N04",
+        "It might be a pattern": "N04",
+        "I don't want to read too much into one day": "N04"
+      },
+      "signal": null
+    },
+    {
+      "id": "N04",
+      "type": "decision",
+      "axis": "locus",
+      "text": "Stepping back from the specifics: when you think about today's outcome — wherever it landed — where do you tend to locate yourself in it?",
+      "options": [
+        "I own my outcomes, good or bad",
+        "I find myself narrating my outcomes more than examining them",
+        "It shifts — some days I own it, some days I don't"
+      ],
+      "next": {
+        "I own my outcomes, good or bad": "N05a",
+        "I find myself narrating my outcomes more than examining them": "N05b",
+        "It shifts — some days I own it, some days I don't": "N05a"
+      },
+      "signal": "D1"
+    },
+    {
+      "id": "N05a",
+      "type": "bridge",
+      "axis": "bridge",
+      "text": "Let's shift from what happened to why it mattered. Not the task — the drive underneath it. What were you mostly oriented toward today?",
+      "options": [
+        "Getting things done, and done well",
+        "Making sure others had what they needed",
+        "Building toward something that matters longer-term",
+        "Honestly, just getting through it"
+      ],
+      "next": {
+        "Getting things done, and done well": "N06a",
+        "Making sure others had what they needed": "N06b",
+        "Building toward something that matters longer-term": "N06b",
+        "Honestly, just getting through it": "N06c"
+      },
+      "signal": "Q3"
+    },
+    {
+      "id": "N05b",
+      "type": "bridge",
+      "axis": "bridge",
+      "text": "One thing to sit with before moving on: is there something about today you'd tell differently to a colleague than you'd tell yourself? That gap — between the public version and the private one — is usually where the actual learning lives. Alright. Next layer. What were you oriented toward today?",
+      "options": [
+        "Getting things done, and done well",
+        "Making sure others had what they needed",
+        "Building toward something that matters longer-term",
+        "Honestly, just getting through it"
+      ],
+      "next": {
+        "Getting things done, and done well": "N06a",
+        "Making sure others had what they needed": "N06b",
+        "Building toward something that matters longer-term": "N06b",
+        "Honestly, just getting through it": "N06c"
+      },
+      "signal": "Q3"
+    },
+    {
+      "id": "N06a",
+      "type": "question",
+      "axis": "orient",
+      "text": "When you're in 'get it done' mode — what's the honest undercurrent most of the time?",
+      "options": [
+        "I want to feel capable and on top of things",
+        "I care about the quality of the work itself",
+        "I want to be seen as reliable and effective",
+        "It shifts — hard to pin it to one thing"
+      ],
+      "next": {
+        "I want to feel capable and on top of things": "N07_ego",
+        "I care about the quality of the work itself": "N07_craft",
+        "I want to be seen as reliable and effective": "N07_ego",
+        "It shifts — hard to pin it to one thing": "N07_craft"
+      },
+      "signal": "Q4"
+    },
+    {
+      "id": "N06b",
+      "type": "question",
+      "axis": "orient",
+      "text": "Orienting toward others or toward something larger — that sounds outward-facing. But even others-focused energy comes from somewhere. What fuels yours most honestly?",
+      "options": [
+        "I genuinely like when people around me do well",
+        "I feel responsible for the people in my care",
+        "Helping others makes me feel useful and needed",
+        "I'm not always sure — it's complicated"
+      ],
+      "next": {
+        "I genuinely like when people around me do well": "N07_gen",
+        "I feel responsible for the people in my care": "N07_gen",
+        "Helping others makes me feel useful and needed": "N07_ego",
+        "I'm not always sure — it's complicated": "N07_craft"
+      },
+      "signal": "Q4"
+    },
+    {
+      "id": "N06c",
+      "type": "question",
+      "axis": "orient",
+      "text": "'Getting through it' is honest — and more common than anyone admits. Was there even a brief moment where you felt a pull of genuine interest or care?",
+      "options": [
+        "Yes, briefly — it surprised me",
+        "Not really, it was a flat day",
+        "I noticed I cared but couldn't lean into it",
+        "I was mostly just protecting my capacity"
+      ],
+      "next": {
+        "Yes, briefly — it surprised me": "N07_craft",
+        "Not really, it was a flat day": "N07_flat",
+        "I noticed I cared but couldn't lean into it": "N07_craft",
+        "I was mostly just protecting my capacity": "N07_flat"
+      },
+      "signal": "Q4"
+    },
+    {
+      "id": "N07_ego",
+      "type": "reflection",
+      "axis": "orient",
+      "text": "Wanting to be seen as capable or effective — that's a real and human thing. The place it gets complicated is when that wanting starts shaping what you say yes to, what you avoid, and what you don't finish out loud. Worth watching.",
+      "options": [
+        "I've noticed that in myself",
+        "I think it's more useful than harmful for me",
+        "I hadn't framed it that way before"
+      ],
+      "next": {
+        "I've noticed that in myself": "N08",
+        "I think it's more useful than harmful for me": "N08",
+        "I hadn't framed it that way before": "N08"
+      },
+      "signal": null
+    },
+    {
+      "id": "N07_craft",
+      "type": "reflection",
+      "axis": "orient",
+      "text": "Mixed motivation is the norm, not the exception. The texture that matters is: when do you feel most like you're contributing something real, versus when do you feel like you're just maintaining a position or protecting something you've already built?",
+      "options": [
+        "The distinction resonates",
+        "I've been more maintaining lately",
+        "I think I contributed something real today"
+      ],
+      "next": {
+        "The distinction resonates": "N08",
+        "I've been more maintaining lately": "N08",
+        "I think I contributed something real today": "N08"
+      },
+      "signal": null
+    },
+    {
+      "id": "N07_gen",
+      "type": "reflection",
+      "axis": "orient",
+      "text": "Genuinely caring about others doing well — not instrumentally, but actually — is rarer than it appears. It tends to create good things slowly and quietly. Hard to see on any one day. Worth noting when you can.",
+      "options": [
+        "I hope that's true",
+        "I wonder if I do enough of it",
+        "Today felt like a day where it showed up"
+      ],
+      "next": {
+        "I hope that's true": "N08",
+        "I wonder if I do enough of it": "N08",
+        "Today felt like a day where it showed up": "N08"
+      },
+      "signal": null
+    },
+    {
+      "id": "N07_flat",
+      "type": "reflection",
+      "axis": "orient",
+      "text": "Flat days happen. Protecting your capacity is a form of intelligence — knowing when to hold back so you have something left. The only question worth asking: is this a weather event, or has the weather been like this for a while?",
+      "options": [
+        "This was circumstantial",
+        "It's been a pattern lately, if I'm honest",
+        "I'm not sure yet"
+      ],
+      "next": {
+        "This was circumstantial": "N08",
+        "It's been a pattern lately, if I'm honest": "N08",
+        "I'm not sure yet": "N08"
+      },
+      "signal": null
+    },
+    {
+      "id": "N08",
+      "type": "decision",
+      "axis": "orient",
+      "text": "In most of your work today — which felt more true?",
+      "options": [
+        "I was adding something — to the work, to people, to the direction",
+        "I was mostly managing, maintaining, or protecting",
+        "It shifted depending on what was in front of me"
+      ],
+      "next": {
+        "I was adding something — to the work, to people, to the direction": "N09a",
+        "I was mostly managing, maintaining, or protecting": "N09b",
+        "It shifted depending on what was in front of me": "N09a"
+      },
+      "signal": "D2"
+    },
+    {
+      "id": "N09a",
+      "type": "bridge",
+      "axis": "bridge",
+      "text": "Last layer. Your day existed inside other people's days. How present were you to that?",
+      "options": [
+        "Pretty aware — I tracked how my work landed on people around me",
+        "Mostly heads-down, in my own lane",
+        "I tuned in sometimes, but not consistently"
+      ],
+      "next": {
+        "Pretty aware — I tracked how my work landed on people around me": "N10a",
+        "Mostly heads-down, in my own lane": "N10b",
+        "I tuned in sometimes, but not consistently": "N10c"
+      },
+      "signal": "Q5"
+    },
+    {
+      "id": "N09b",
+      "type": "bridge",
+      "axis": "bridge",
+      "text": "Maintenance isn't lesser work — systems need tending. But there's a question worth sitting with: was there a moment today where you could have shifted from tending to generating, and didn't? Either because there was no runway, or because something else was in the way? We'll come back to that. For now — how present were you to the people around you?",
+      "options": [
+        "Pretty aware — I tracked how my work landed on people around me",
+        "Mostly heads-down, in my own lane",
+        "I tuned in sometimes, but not consistently"
+      ],
+      "next": {
+        "Pretty aware — I tracked how my work landed on people around me": "N10a",
+        "Mostly heads-down, in my own lane": "N10b",
+        "I tuned in sometimes, but not consistently": "N10c"
+      },
+      "signal": "Q5"
+    },
+    {
+      "id": "N10a",
+      "type": "question",
+      "axis": "radius",
+      "text": "When you were aware of how your work affected others — what did that awareness usually lead to?",
+      "options": [
+        "I adjusted what I was doing based on it",
+        "I noticed it but stayed on my path",
+        "I used it to coordinate or check in",
+        "It mostly made me feel the weight of responsibility"
+      ],
+      "next": {
+        "I adjusted what I was doing based on it": "N11_adjust",
+        "I noticed it but stayed on my path": "N11_aware",
+        "I used it to coordinate or check in": "N11_adjust",
+        "It mostly made me feel the weight of responsibility": "N11_weight"
+      },
+      "signal": "Q6"
+    },
+    {
+      "id": "N10b",
+      "type": "question",
+      "axis": "radius",
+      "text": "Heads-down isn't inherently bad — deep work requires it. What's your honest sense of how the people around you experienced your focus today?",
+      "options": [
+        "They probably appreciated the space",
+        "Someone may have needed me and I didn't quite register it",
+        "I was available when needed, just quiet in between",
+        "I genuinely don't know — I was too in it"
+      ],
+      "next": {
+        "They probably appreciated the space": "N11_aware",
+        "Someone may have needed me and I didn't quite register it": "N11_weight",
+        "I was available when needed, just quiet in between": "N11_aware",
+        "I genuinely don't know — I was too in it": "N11_tunnel"
+      },
+      "signal": "Q6"
+    },
+    {
+      "id": "N10c",
+      "type": "question",
+      "axis": "radius",
+      "text": "In those moments where you did tune in to others — what usually triggered it?",
+      "options": [
+        "Someone came to me directly",
+        "I noticed something was off and moved toward it",
+        "A quiet moment in my own work made space for it",
+        "It was more random than I'd like"
+      ],
+      "next": {
+        "Someone came to me directly": "N11_aware",
+        "I noticed something was off and moved toward it": "N11_adjust",
+        "A quiet moment in my own work made space for it": "N11_aware",
+        "It was more random than I'd like": "N11_tunnel"
+      },
+      "signal": "Q6"
+    },
+    {
+      "id": "N11_adjust",
+      "type": "reflection",
+      "axis": "radius",
+      "text": "Adjusting course based on what others need — or reaching out to coordinate — is what keeps systems human. It's also one of those things that rarely gets credited explicitly, even though its absence is felt immediately.",
+      "options": [
+        "That's a fair observation",
+        "I'd like to do it more intentionally",
+        "I sometimes wonder if I do it too much"
+      ],
+      "next": {
+        "That's a fair observation": "N12",
+        "I'd like to do it more intentionally": "N12",
+        "I sometimes wonder if I do it too much": "N12"
+      },
+      "signal": null
+    },
+    {
+      "id": "N11_aware",
+      "type": "reflection",
+      "axis": "radius",
+      "text": "Focused when you need to be, available when it counts — most people underestimate how much they're navigating that balance every day. It's not passive; it's a continuous read of the room.",
+      "options": [
+        "I hadn't thought of it as an active thing",
+        "I think I tilt too far one way",
+        "Today felt like a reasonable balance"
+      ],
+      "next": {
+        "I hadn't thought of it as an active thing": "N12",
+        "I think I tilt too far one way": "N12",
+        "Today felt like a reasonable balance": "N12"
+      },
+      "signal": null
+    },
+    {
+      "id": "N11_weight",
+      "type": "reflection",
+      "axis": "radius",
+      "text": "The weight of responsibility can be generative or draining depending on whether it comes with enough latitude to actually do something with it. If you're feeling the weight without the room to move — that tension is worth naming, even just to yourself.",
+      "options": [
+        "That's the exact tension I feel",
+        "I think I have more room than I use",
+        "The weight is usually okay — today was just heavier"
+      ],
+      "next": {
+        "That's the exact tension I feel": "N12",
+        "I think I have more room than I use": "N12",
+        "The weight is usually okay — today was just heavier": "N12"
+      },
+      "signal": null
+    },
+    {
+      "id": "N11_tunnel",
+      "type": "reflection",
+      "axis": "radius",
+      "text": "'Too in it to notice' is honest. The question isn't whether you should have noticed more — it's what made that particular tunnel vision possible today. The work? The pressure? Just where your head was? Knowing the cause changes what you'd do differently.",
+      "options": [
+        "It was the nature of the work",
+        "The pressure made it hard to look up",
+        "Honestly, just where my head was"
+      ],
+      "next": {
+        "It was the nature of the work": "N12",
+        "The pressure made it hard to look up": "N12",
+        "Honestly, just where my head was": "N12"
+      },
+      "signal": null
+    },
+    {
+      "id": "N12",
+      "type": "question",
+      "axis": "radius",
+      "text": "Was there anyone in your orbit today — colleague, manager, direct report, client — who you think could have used more of your attention than they got?",
+      "options": [
+        "Yes, someone specific comes to mind",
+        "Probably, but I can't quite name who",
+        "I think I gave attention where it was needed",
+        "I was the one who could have used more today"
+      ],
+      "next": {
+        "Yes, someone specific comes to mind": "N13_specific",
+        "Probably, but I can't quite name who": "N13_vague",
+        "I think I gave attention where it was needed": "N13_ok",
+        "I was the one who could have used more today": "N13_self"
+      },
+      "signal": "Q7"
+    },
+    {
+      "id": "N13_specific",
+      "type": "reflection",
+      "axis": "radius",
+      "text": "Naming that someone specific comes to mind is already half the work — most people don't get there. The next question is entirely yours to sit with: is there one small thing tomorrow that re-opens the channel? Not to fix everything. Just to signal you're still paying attention.",
+      "options": [
+        "I have something in mind",
+        "I'm not sure what that would look like",
+        "I think tomorrow will take care of it naturally"
+      ],
+      "next": {
+        "I have something in mind": "N14",
+        "I'm not sure what that would look like": "N14",
+        "I think tomorrow will take care of it naturally": "N14"
+      },
+      "signal": null
+    },
+    {
+      "id": "N13_vague",
+      "type": "reflection",
+      "axis": "radius",
+      "text": "'Probably, but I'm not sure who' often means your peripheral vision caught something your direct attention didn't quite land on. Worth a 30-second scan before you sleep — not to assign guilt, but because your instinct usually already knows.",
+      "options": [
+        "Worth sitting with",
+        "I'll think about it tomorrow",
+        "I might be reading too much into it"
+      ],
+      "next": {
+        "Worth sitting with": "N14",
+        "I'll think about it tomorrow": "N14",
+        "I might be reading too much into it": "N14"
+      },
+      "signal": null
+    },
+    {
+      "id": "N13_ok",
+      "type": "reflection",
+      "axis": "radius",
+      "text": "Feeling like your attention went where it needed to — that's genuinely uncommon. Most people end the day with a list of people they didn't quite get to. A clean read of this kind is worth noting.",
+      "options": [
+        "It wasn't perfect, but it was okay",
+        "I feel at peace with it",
+        "I hope I'm reading it right"
+      ],
+      "next": {
+        "It wasn't perfect, but it was okay": "N14",
+        "I feel at peace with it": "N14",
+        "I hope I'm reading it right": "N14"
+      },
+      "signal": null
+    },
+    {
+      "id": "N13_self",
+      "type": "reflection",
+      "axis": "radius",
+      "text": "Needing attention yourself and not quite getting it is its own important signal. What was roughly missing?",
+      "options": [
+        "Recognition or acknowledgment",
+        "Space to think or breathe",
+        "Someone to think out loud with",
+        "Connection — I felt a bit isolated"
+      ],
+      "next": {
+        "Recognition or acknowledgment": "N14",
+        "Space to think or breathe": "N14",
+        "Someone to think out loud with": "N14",
+        "Connection — I felt a bit isolated": "N14"
+      },
+      "signal": "Qself"
+    },
+    {
+      "id": "N14",
+      "type": "decision",
+      "axis": "radius",
+      "text": "Looking across the whole day — choices, orientation, awareness — where was your center of gravity sitting?",
+      "options": [
+        "Mostly inward — focused on my own work and head",
+        "Mostly outward — tracking what was needed around me",
+        "Moving between the two, situationally"
+      ],
+      "next": {
+        "Mostly inward — focused on my own work and head": "N15a",
+        "Mostly outward — tracking what was needed around me": "N15b",
+        "Moving between the two, situationally": "N15c"
+      },
+      "signal": "D3"
+    },
+    {
+      "id": "N15a",
+      "type": "question",
+      "axis": "radius",
+      "text": "Inward days can be productive. As you move toward tomorrow — what's the one thing you'd carry forward, and the one thing you'd let go of?",
+      "options": [
+        "Carry the progress, let go of the tension",
+        "Carry the clarity I found, let go of what I didn't finish",
+        "Carry the connections I made, let go of what went sideways",
+        "I need more time to answer that honestly"
+      ],
+      "next": {
+        "Carry the progress, let go of the tension": "N_feel",
+        "Carry the clarity I found, let go of what I didn't finish": "N_feel",
+        "Carry the connections I made, let go of what went sideways": "N_feel",
+        "I need more time to answer that honestly": "N_feel"
+      },
+      "signal": "Q8"
+    },
+    {
+      "id": "N15b",
+      "type": "question",
+      "axis": "radius",
+      "text": "Outward-facing days can leave you behind on your own work. How's your own reservoir right now — energy, meaning, clarity about tomorrow?",
+      "options": [
+        "Depleted — I gave a lot and need to recover",
+        "Surprisingly okay — giving tends to refill me",
+        "Mixed — some parts full, others empty",
+        "Unclear — I haven't checked in with myself yet"
+      ],
+      "next": {
+        "Depleted — I gave a lot and need to recover": "N_feel",
+        "Surprisingly okay — giving tends to refill me": "N_feel",
+        "Mixed — some parts full, others empty": "N_feel",
+        "Unclear — I haven't checked in with myself yet": "N_feel"
+      },
+      "signal": "Q8"
+    },
+    {
+      "id": "N15c",
+      "type": "question",
+      "axis": "radius",
+      "text": "Moving situationally is sophisticated, but can also mean never fully committing to any mode. What would a slightly better version of today look like tomorrow?",
+      "options": [
+        "More intentional about when to go inward vs outward",
+        "More energy into the right things",
+        "Better coordination with the people around me",
+        "Today was fine — tomorrow can just be tomorrow"
+      ],
+      "next": {
+        "More intentional about when to go inward vs outward": "N_feel",
+        "More energy into the right things": "N_feel",
+        "Better coordination with the people around me": "N_feel",
+        "Today was fine — tomorrow can just be tomorrow": "N_feel"
+      },
+      "signal": "Q8"
+    },
+    {
+      "id": "N_feel",
+      "type": "question",
+      "axis": "feel",
+      "text": "One last thing — underneath all of it. When you imagine closing the laptop in a moment, what's the feeling that's actually there?",
+      "options": [
+        "Relief — I can stop now",
+        "Quiet satisfaction — something got done",
+        "Unfinished — like there's a thread still loose",
+        "A low hum of anxiety I can't quite name",
+        "Flat — not much either way"
+      ],
+      "next": {
+        "Relief — I can stop now": "N16",
+        "Quiet satisfaction — something got done": "N16",
+        "Unfinished — like there's a thread still loose": "N16",
+        "A low hum of anxiety I can't quite name": "N16",
+        "Flat — not much either way": "N16"
+      },
+      "signal": "Qfeel"
+    },
+    {
+      "id": "N16",
+      "type": "summary",
+      "axis": "summary",
+      "text": "Summary node. Rendered dynamically from accumulated signals: D1 (locus), D2 (orientation), D3 (radius), Qfeel (closing register), Q8 (carry forward), Qself (self-need, conditional).",
+      "options": [],
+      "next": {},
+      "signal": null
+    }
+  ],
+  "summary_logic": {
+    "description": "The summary node is rendered dynamically. The following mappings define how signals translate to axis scores and narrative text.",
+    "locus": {
+      "signal": "D1",
+      "scores": {
+        "I own my outcomes, good or bad": "Victor",
+        "I find myself narrating my outcomes more than examining them": "Reflective",
+        "It shifts — some days I own it, some days I don't": "Fluid"
+      },
+      "narratives": {
+        "Victor": "You moved through today with a reasonably clear sense of your own hand in things — not needing to be the cause of everything, but willing to look at your part.",
+        "Reflective": "There's a gap, at least today, between the story you tell about what happened and the one you'd tell if you were examining it more directly. That gap is usually where the useful stuff lives.",
+        "Fluid": "Your sense of agency shifted with the day. That's honest — and it's also worth knowing whether the shift was situational or whether it's the default."
+      }
+    },
+    "orientation": {
+      "signal": "D2",
+      "scores": {
+        "I was adding something — to the work, to people, to the direction": "Contribution",
+        "I was mostly managing, maintaining, or protecting": "Maintenance",
+        "It shifted depending on what was in front of me": "Mixed"
+      },
+      "narratives": {
+        "Contribution": "Your orientation today was toward adding something — to the work, to people, to a direction. That's not always visible in the day's output, but it shows up in the texture of how you moved.",
+        "Maintenance": "A lot of today was maintenance mode — tending, managing, protecting. Systems need that. The question that stays open is whether there was a moment to generate that you didn't take.",
+        "Mixed": "Your motivation shifted depending on what was in front of you. The interesting texture is in which tasks pulled you toward contribution and which ones pulled you toward just keeping things running."
+      }
+    },
+    "radius": {
+      "signal": "D3",
+      "scores": {
+        "Mostly inward — focused on my own work and head": "Self-focused",
+        "Mostly outward — tracking what was needed around me": "Others-focused",
+        "Moving between the two, situationally": "Fluid"
+      },
+      "narratives": {
+        "Self-focused": "Your radius today was mostly inward — productive, focused, but probably less attuned to the people in your orbit than you might like to be on a different day.",
+        "Others-focused": "You were tracking what was needed around you more than you were tracking yourself. That creates good things. It also means your own reservoir deserves some attention tonight.",
+        "Fluid": "You moved between inward and outward depending on what the moment asked for. That situational responsiveness is worth naming — it's harder than it looks."
+      }
+    },
+    "closing_register": {
+      "signal": "Qfeel",
+      "color_map": {
+        "Relief — I can stop now": "success",
+        "Quiet satisfaction — something got done": "info",
+        "Unfinished — like there's a thread still loose": "warning",
+        "A low hum of anxiety I can't quite name": "danger",
+        "Flat — not much either way": "secondary"
+      }
+    },
+    "carry_forward": {
+      "signal": "Q8",
+      "display": "verbatim"
+    },
+    "self_need": {
+      "signal": "Qself",
+      "conditional": true,
+      "display_if_present": true,
+      "note_template": "You also named something for yourself today: you needed {Qself} and didn't quite get it. That's worth attending to."
+    }
+  }
+}
